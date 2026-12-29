@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Data Rollover | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="brand">
+        <div class="brand-icon">SD</div>
+        <div>
+            <h2>Smart Data Rollover</h2>
+            <span>Intelligent Data Management</span>
+        </div>
+    </div>
+    <span class="demo-label">DEMO PROTOTYPE</span>
+</header>
+
+<nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#profile">Profile</a>
+    <a href="#settings">Settings</a>
+    <a href="#dataUsage">Calculator</a>
+    <a href="#history">History</a>
+    <a href="#analytics">Trend Analysis</a>
+    <a href="#comparison">Usage Analysis</a>
+    <a href="#monthlySavings">Savings</a>
+    <a href="#insights">Rollover Overview</a>
+    <a href="#prediction">Prediction</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#usageGoal">Daily Goal</a>
+    <a href="#notificationHistory">Notifications</a>
+</nav>
+
+<main class="container">
+
+    <section id="home" class="welcome-section">
+        <div>
+            <span class="eyebrow">SMART DATA MANAGEMENT</span>
+            <h1>Welcome to Smart Data Rollover</h1>
+            <p>
+                Monitor your daily mobile data usage, calculate unused data,
+                and carry eligible data forward in this simulation.
+            </p>
+            <p class="demo-note">
+                Independent academic demonstration prototype.
+                Not connected to a telecom operator.
+            </p>
+            <a href="#dataUsage" class="primary-link">Calculate Data</a>
+        </div>
+        <div class="welcome-illustration">📶</div>
+    </section>
+
+    <section id="dashboard" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OVERVIEW</span>
+                <h2>Dashboard Overview</h2>
+                <p>Your data rollover summary</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="summary-card card-purple">
+                <div class="summary-top">
+                    <span>Total Rollover Data</span>
+                    <span class="summary-icon">↗</span>
+                </div>
+                <p id="totalRollover">0.00 GB</p>
+                <small>Accumulated rollover generated</small>
+            </div>
+
+            <div class="summary-card card-blue">
+                <div class="summary-top">
+                    <span>Total Records</span>
+                    <span class="summary-icon">▤</span>
+                </div>
+                <p id="totalRecords">0</p>
+                <small>Recorded usage days</small>
+            </div>
+
+            <div class="summary-card card-green">
+                <div class="summary-top">
+                    <span>Latest Rollover</span>
+                    <span class="summary-icon">↻</span>
+                </div>
+                <p id="latestRollover">0.00 GB</p>
+                <small>Most recent recorded day</small>
+            </div>
+
+            <div class="summary-card card-orange">
+                <div class="summary-top">
+                    <span>Next-Day Available Data</span>
+                    <span class="summary-icon">◉</span>
+                </div>
+                <p id="dashboardTomorrowBalance">0.00 GB</p>
+                <small>Estimated next-day allowance</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ACCOUNT</span>
+                <h2>My Profile</h2>
+                <p>Manage your demonstration profile</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label for="profileName">Name</label>
+                <input type="text" id="profileName" placeholder="Enter your name">
+            </div>
+
+            <div>
+                <label for="profileMobile">Mobile Number (Demo)</label>
+                <input type="text" id="profileMobile" placeholder="Enter sample number">
+            </div>
+
+            <div>
+                <label for="profilePlan">Prepaid Plan</label>
+                <select id="profilePlan">
+                    <option value="1">1 GB per day</option>
+                    <option value="2" selected>2 GB per day</option>
+                    <option value="3">3 GB per day</option>
+                </select>
+            </div>
+        </div>
+
+        <button type="button" onclick="saveProfile()">Save Profile</button>
+        <p id="profileMessage" class="message"></p>
+    </section>
+
+    <section id="settings" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PREFERENCES</span>
+                <h2>Rollover Settings</h2>
+                <p>Configure your rollover preferences</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label for="rolloverCap">Maximum Rollover Limit</label>
+                <select id="rolloverCap">
+                    <option value="1">1 GB</option>
+                    <option value="2" selected>2 GB</option>
+                    <option value="3">3 GB</option>
+                </select>
+            </div>
+
+            <div class="checkbox-panel">
+                <label for="rolloverEnabled">Enable Rollover</label>
+                <input type="checkbox" id="rolloverEnabled" checked>
+                <span>Allow eligible unused fresh data to carry forward.</span>
+            </div>
+        </div>
+
+        <button type="button" onclick="saveRolloverSettings()">Save Settings</button>
+        <p id="settingsMessage" class="message"></p>
+    </section>
+
+    <section id="dataUsage" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">DAILY CALCULATION</span>
+                <h2>Smart Data Rollover Calculator</h2>
+                <p>Calculate your daily usage with previous-day rollover automatically included.</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label for="usageDate">Usage Date</label>
+                <input type="date" id="usageDate">
+            </div>
+
+            <div>
+                <label for="totalData">Fresh Daily Data Allowance</label>
+                <select id="totalData">
+                    <option value="1">1 GB</option>
+                    <option value="2" selected>2 GB</option>
+                    <option value="3">3 GB</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="usedData">Data Used (GB)</label>
+                <input type="number" id="usedData" placeholder="Example: 1.25" min="0" step="0.01">
+            </div>
+        </div>
+
+        <p class="message">
+            Previous-day rollover is automatically included when an eligible consecutive-day record exists.
+        </p>
+
+        <button type="button" onclick="calculateData()">
+            Calculate and Save Daily Usage
+        </button>
+
+        <div id="calculationResult" class="result-box" hidden>
+            <h3>Daily Rollover Calculation Results</h3>
+
+            <div class="result-grid">
+                <div><span>Fresh Allowance</span><strong id="freshAllowance">0.00 GB</strong></div>
+                <div><span>Previous Rollover (Automatic)</span><strong id="previousRollover">0.00 GB</strong></div>
+                <div><span>Total Available Data</span><strong id="availableData">0.00 GB</strong></div>
+                <div><span>Data Used</span><strong id="usedDataResult">0.00 GB</strong></div>
+                <div><span>Fresh Data Remaining</span><strong id="remainingData">0.00 GB</strong></div>
+                <div><span>Expired Previous Rollover</span><strong id="expiredData">0.00 GB</strong></div>
+                <div><span>New Rollover Generated</span><strong id="rolloverData">0.00 GB</strong></div>
+                <div><span>Next-Day Balance</span><strong id="tomorrowBalance">0.00 GB</strong></div>
+                <div><span>Usage Percentage</span><strong id="usagePercentage">0%</strong></div>
+            </div>
+
+            <div class="progress-track">
+                <div id="usageProgress" class="progress-fill"></div>
+            </div>
+
+            <p id="calculationMessage" class="message"></p>
+        </div>
+    </section>
+
+    <section id="history" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">RECORDS</span>
+                <h2>Rollover History</h2>
+                <p>View daily data usage and rollover transactions</p>
+            </div>
+        </div>
+
+        <div class="filter-row">
+            <div>
+                <label for="historyFilter">Filter Records</label>
+                <select id="historyFilter" onchange="filterHistory()">
+                    <option value="all">All Records</option>
+                    <option value="successful">Successful Rollover</option>
+                    <option value="none">No Rollover</option>
+                    <option value="week">Last 7 Days</option>
+                    <option value="month">Last 30 Days</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="historyDate">Filter by Date</label>
+                <input type="date" id="historyDate" onchange="filterHistory()">
+            </div>
+
+            <button type="button" class="secondary" onclick="resetHistoryFilter()">Reset Filter</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Fresh Allowance</th>
+                        <th>Previous Rollover</th>
+                        <th>Total Available</th>
+                        <th>Used</th>
+                        <th>Expired</th>
+                        <th>New Rollover</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr><td colspan="8">No records found.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="button-row">
+            <button type="button" onclick="downloadReport()">Download CSV</button>
+            <button type="button" onclick="downloadPDFReport()">Download PDF</button>
+            <button type="button" class="danger" onclick="clearHistory()">Clear History</button>
+        </div>
+    </section>
+
+    <!-- UPDATED TREND ANALYSIS -->
+    <section id="analytics" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">VISUAL ANALYSIS</span>
+                <h2>Rollover Trend Analysis</h2>
+                <p>Compare daily usage, remaining data and newly generated rollover.</p>
+            </div>
+        </div>
+
+        <div class="chart-box"
+             style="position:relative;width:100%;height:360px;min-height:300px;">
+            <canvas id="usageChart"></canvas>
+        </div>
+
+        <p id="chartMessage" class="message" role="status">
+            Your usage graph will appear after you save daily records.
+        </p>
+    </section>
+
+    <section id="comparison" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">USAGE PATTERNS</span>
+                <h2>Usage Behaviour Analysis</h2>
+                <p>Understand your daily consumption patterns</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="summary-card card-purple">
+                <span>Average Daily Usage</span>
+                <p id="averageDailyUsage">0.00 GB</p>
+                <small>Average consumption</small>
+            </div>
+
+            <div class="summary-card card-blue">
+                <span>Overall Data Utilisation</span>
+                <p id="overallUtilisation">0.0%</p>
+                <small>Used versus total allowance</small>
+            </div>
+
+            <div class="summary-card card-green">
+                <span>Highest Usage Day</span>
+                <p id="highestUsageValue">0.00 GB</p>
+                <small id="highestUsageDate">-</small>
+            </div>
+
+            <div class="summary-card card-orange">
+                <span>Lowest Usage Day</span>
+                <p id="lowestUsageValue">0.00 GB</p>
+                <small id="lowestUsageDate">-</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="monthlySavings" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MONTHLY REPORT</span>
+                <h2>Monthly Data Savings</h2>
+                <p>Summary for the current calendar month</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid three-grid">
+            <div class="summary-card card-purple">
+                <span>Total Data Saved</span>
+                <p id="monthlySaved">0.00 GB</p>
+            </div>
+            <div class="summary-card card-blue">
+                <span>Successful Days</span>
+                <p id="monthlyDays">0</p>
+            </div>
+            <div class="summary-card card-green">
+                <span>Average Rollover</span>
+                <p id="monthlyAverage">0.00 GB</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ROLLOVER PERFORMANCE</span>
+                <h2>Rollover Performance Overview</h2>
+                <p>Evaluate the system's rollover performance</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="summary-card card-blue">
+                <span>Total Data Allowance</span>
+                <p id="totalAllowance">0.00 GB</p>
+            </div>
+            <div class="summary-card card-green">
+                <span>Total Data Consumed</span>
+                <p id="totalConsumed">0.00 GB</p>
+            </div>
+            <div class="summary-card card-purple">
+                <span>Total Rollover Generated</span>
+                <p id="totalRolloverGenerated">0.00 GB</p>
+            </div>
+            <div class="summary-card card-orange">
+                <span>Rollover Success Rate</span>
+                <p id="rolloverSuccessRate">0.0%</p>
+                <small id="rolloverSuccessDays">0 of 0 recorded days</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="prediction" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SMART ESTIMATION</span>
+                <h2>Data Usage Prediction</h2>
+                <p>Estimate usage using your recorded history</p>
+            </div>
+        </div>
+
+        <div class="prediction-panel">
+            <p>Estimated Daily Usage</p>
+            <h2 id="predictedUsage">Not enough data</h2>
+            <p>Estimated Remaining Data: <strong id="predictedRemaining">-</strong></p>
+            <p id="predictionMessage">Calculate your usage to view an estimate.</p>
+        </div>
+
+        <button type="button" onclick="predictUsage()">Predict Usage</button>
+    </section>
+
+    <section id="recommendations" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">SMART SUGGESTIONS</span>
+                <h2>Data Saving Recommendations</h2>
+                <p>Suggestions based on your latest recorded usage</p>
+            </div>
+        </div>
+
+        <div class="recommendation-panel">
+            <h3 id="recommendationLevel">Waiting for data</h3>
+            <h3 id="recommendationTitle">Your recommendations will appear here.</h3>
+            <p id="recommendationMessage">Calculate your data usage to get recommendations.</p>
+            <ul id="recommendationList" class="recommendation-list"></ul>
+        </div>
+
+        <button type="button" onclick="generateRecommendations()">Get Smart Recommendations</button>
+    </section>
+
+    <section id="usageGoal" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PERSONAL TARGET</span>
+                <h2>Daily Data Usage Goal</h2>
+                <p>Check your usage against a daily target</p>
+            </div>
+        </div>
+
+        <div class="form-grid">
+            <div>
+                <label for="dailyGoal">Set Your Daily Usage Goal (GB)</label>
+                <input type="number" id="dailyGoal" min="0.01" step="0.01" placeholder="Example: 1.5">
+            </div>
+        </div>
+
+        <button type="button" onclick="checkUsageGoal()">Check My Goal</button>
+        <p id="goalResult" class="message">Your daily goal result will appear here.</p>
+    </section>
+
+    <section id="notificationHistory" class="section-card">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">ACTIVITY CENTRE</span>
+                <h2>Notification History</h2>
+                <p>Review alerts generated by the application</p>
+            </div>
+        </div>
+
+        <p class="notification-total">
+            Total Notifications: <strong id="notificationCount">0</strong>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Alert Level</th>
+                        <th>Usage</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody id="notificationHistoryBody">
+                    <tr><td colspan="5">No notifications available.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button type="button" class="danger" onclick="clearNotificationHistory()">
+            Clear Notification History
+        </button>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <h3>Smart Data Rollover</h3>
+    <p>Independent Academic Demonstration Prototype</p>
+    <p>Not connected to any telecom operator.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
